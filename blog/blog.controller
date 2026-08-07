@@ -1,1 +1,43 @@
+import { createBlog, getAllBlogs, getBlogById, deleteBlogById } from "./blog.service.js";
 
+export function addBlog(req, res) {
+    createBlog({ ...req.body, author: req.user.email }, (error, data) => {
+        if (error) {
+            return res.status(500).send({ message: "Blog creation failed" });
+        }
+        res.status(201).send({ message: "Blog created", blog: data });
+    });
+}
+
+export function getBlogs(req, res) {
+    getAllBlogs((error, data) => {
+        if (error) {
+            return res.status(500).send({ message: "Failed to fetch blogs" });
+        }
+        res.status(200).send({ blogs: data });
+    });
+}
+
+export function getBlogDetails(req, res) {
+    getBlogById(req.params.id, (error, data) => {
+        if (error) {
+            return res.status(500).send({ message: "Failed to fetch blog" });
+        }
+        if (!data) {
+            return res.status(404).send({ message: "Blog not found" });
+        }
+        res.status(200).send({ blog: data });
+    });
+}
+
+export function removeBlog(req, res) {
+    deleteBlogById(req.params.id, (error, data) => {
+        if (error) {
+            return res.status(500).send({ message: "Failed to delete blog" });
+        }
+        if (!data) {
+            return res.status(404).send({ message: "Blog not found" });
+        }
+        res.status(200).send({ message: "Blog deleted", blog: data });
+    });
+}
