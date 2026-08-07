@@ -1,0 +1,50 @@
+http:
+  port: 8081
+
+apiEndpoints:
+  user:
+    paths:
+      - /user/*
+  mailer:
+    paths:
+      - /mailer/*
+  entity:
+    paths:
+      - /entity/*
+
+serviceEndpoints:
+  user-service:
+    url: http://localhost:5001
+  mailer-service:
+    url: http://localhost:5002
+  entity-service:
+    url: http://localhost:5003
+
+policies:
+  - proxy
+
+pipelines:
+  user:
+    apiEndpoints:
+      - user
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: user-service
+              stripPath: true
+  mailer:
+    apiEndpoints:
+      - mailer
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: mailer-service
+              stripPath: true
+  entity:
+    apiEndpoints:
+      - entity
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: entity-service
+              stripPath: true

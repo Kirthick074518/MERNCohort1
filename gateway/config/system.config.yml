@@ -1,0 +1,27 @@
+http:
+  port: 8080
+
+admin:
+  port: 9876
+
+db:
+  redis:
+    emulate: true
+    namespace: EG
+
+crypto:
+  cipherKey: sensitiveKey
+  algorithm: aes256
+  saltRounds: 10
+
+session: {}
+
+accessTokens:
+  tokenType: opaque
+  timeToExpiry: 720000
+
+refreshTokens:
+  timeToExpiry: 720000
+
+authorizationCodes:
+  timeToExpiry: 300000
