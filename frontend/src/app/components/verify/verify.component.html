@@ -1,0 +1,6 @@
+<section class="page narrow">
+  <p class="eyebrow">Account</p>
+  <h1>Email verification</h1>
+  <p class="feedback" aria-live="polite">{{ message || 'Verifying your email…' }}</p>
+  <a class="button-link" routerLink="/login" *ngIf="message">Continue to login</a>
+</section>

@@ -1,0 +1,13 @@
+<header class="site-header">
+  <a class="brand" routerLink="/">Storyline</a>
+  <nav aria-label="Primary navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Register</a>
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+    <a routerLink="/blogs" routerLinkActive="active">Blogs</a>
+    <a routerLink="/create-blog" routerLinkActive="active">Write</a>
+  </nav>
+</header>
+
+<main class="shell">
+  <router-outlet></router-outlet>
+</main>

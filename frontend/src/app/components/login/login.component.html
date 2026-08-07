@@ -1,0 +1,20 @@
+<section class="page narrow">
+  <p class="eyebrow">Welcome back</p>
+  <h1>Login</h1>
+  <p class="lede">Use your verified account to manage blogs.</p>
+
+  <form (ngSubmit)="login()">
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" [(ngModel)]="email" name="email" autocomplete="email" required />
+    </div>
+
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" [(ngModel)]="password" name="password" autocomplete="current-password" required />
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+  <p class="feedback" *ngIf="message" aria-live="polite">{{ message }}</p>
+</section>

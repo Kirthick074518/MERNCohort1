@@ -1,0 +1,22 @@
+<section class="page blog-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Published</p>
+      <h1>Blogs</h1>
+      <p class="lede">Read recent posts from verified authors.</p>
+    </div>
+    <a class="button-link" routerLink="/create-blog">Write a blog</a>
+  </div>
+
+  <p class="feedback" *ngIf="message" aria-live="polite">{{ message }}</p>
+  <p class="empty-state" *ngIf="!message && blogs.length === 0">No blogs yet. Publish the first one.</p>
+
+  <div class="blog-list">
+    <article *ngFor="let blog of blogs">
+      <p class="blog-author">{{ blog.author }}</p>
+      <h2>{{ blog.title }}</h2>
+      <p class="blog-content">{{ blog.content }}</p>
+      <button class="danger" type="button" (click)="deleteBlog(blog._id!)">Delete blog</button>
+    </article>
+  </div>
+</section>

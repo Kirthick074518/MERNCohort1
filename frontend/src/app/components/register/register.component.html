@@ -1,0 +1,25 @@
+<section class="page narrow">
+  <p class="eyebrow">Account</p>
+  <h1>Create your account</h1>
+  <p class="lede">Register once, verify your email, and start publishing.</p>
+
+  <form (ngSubmit)="register()">
+    <div class="field">
+      <label for="register-name">Name</label>
+      <input id="register-name" type="text" [(ngModel)]="user.name" name="name" autocomplete="name" required />
+    </div>
+
+    <div class="field">
+      <label for="register-email">Email</label>
+      <input id="register-email" type="email" [(ngModel)]="user.email" name="email" autocomplete="email" required />
+    </div>
+
+    <div class="field">
+      <label for="register-password">Password</label>
+      <input id="register-password" type="password" [(ngModel)]="user.password" name="password" autocomplete="new-password" minlength="6" required />
+    </div>
+
+    <button type="submit">Create account</button>
+  </form>
+  <p class="feedback" *ngIf="message" aria-live="polite">{{ message }}</p>
+</section>

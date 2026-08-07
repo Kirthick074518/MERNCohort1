@@ -1,0 +1,20 @@
+<section class="page">
+  <p class="eyebrow">New post</p>
+  <h1>Write a blog</h1>
+  <p class="lede">Keep the title clear and the content useful.</p>
+
+  <form (ngSubmit)="createBlog()">
+    <div class="field">
+      <label for="blog-title">Title</label>
+      <input id="blog-title" type="text" [(ngModel)]="blog.title" name="title" required />
+    </div>
+
+    <div class="field">
+      <label for="blog-content">Content</label>
+      <textarea id="blog-content" [(ngModel)]="blog.content" name="content" required></textarea>
+    </div>
+
+    <button type="submit">Publish blog</button>
+  </form>
+  <p class="feedback" *ngIf="message" aria-live="polite">{{ message }}</p>
+</section>
